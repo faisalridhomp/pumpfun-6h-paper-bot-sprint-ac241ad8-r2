@@ -303,7 +303,7 @@ export function createStrategy(params: Params): Bot {
         ? Math.min(s.lastFeeBps, params.protocolFeeCeilingBps)
         : params.protocolFeeCeilingBps;
     const creatorBps =
-      s !== undefined && s.lastFeeBps > 0
+      s !== undefined && s.lastCreatorBps > 0
         ? Math.min(s.lastCreatorBps, params.creatorFeeCeilingBps)
         : params.creatorFeeCeilingBps;
     const proceeds = q - ceilBps(q, BigInt(protoBps)) - ceilBps(q, BigInt(creatorBps));
@@ -346,6 +346,10 @@ export function createStrategy(params: Params): Bot {
       for (const p of state.pending.values()) {
         if (p.order.side === 'sell') pendingSell.add(p.order.mint);
       }
+      // Reserve the tx fee for each sell queued in this batch: state.cash
+      // does not move while orders are queued, so without this several
+      // sells could be emitted when cash covers only one fee.
+      let cashLeft = state.cash;
       const held = [...state.positions.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
       for (const [mint, holding] of held) {
         if (orders.length >= maxOrders) break;
@@ -359,7 +363,8 @@ export function createStrategy(params: Params): Bot {
         const heldTooLong = filledAt !== undefined && state.slot - filledAt >= params.maxHoldSlots;
         const creatorSold = stats !== undefined && stats.devSell;
         if (!takeProfit && !stopLoss && !heldTooLong && !creatorSold) continue;
-        if (state.cash < tx) continue;
+        if (cashLeft < tx) continue;
+        cashLeft -= tx;
         orders.push({
           side: 'sell',
           mint,
@@ -370,6 +375,9 @@ export function createStrategy(params: Params): Bot {
       }
 
       // --- Entries: two passes over the young coins, first-seen order.
+      // The sell fees reserved above come out of the buy budget too, so a
+      // batch with exits cannot over-commit cash to entries.
+      free -= state.cash - cashLeft;
       // Sharp first, so a breadth coin can never take a slot a sharp coin
       // in the same batch would have used; breadth second, on coins the
       // sharp sleeve did not take. The breadth ring-fence (at most two
