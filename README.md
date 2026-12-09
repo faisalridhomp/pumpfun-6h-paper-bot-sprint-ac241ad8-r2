@@ -1,5 +1,11 @@
 # Pump.fun 6H Paper Bot Sprint — Picky-Flow Retuned Scalp (round 2)
 
+[![make.fun · u-bryanphan-pump-fun-6h-paper-bot-sprint-free-ac241ad8](https://make.fun/badge/u-bryanphan-pump-fun-6h-paper-bot-sprint-free-ac241ad8.svg)](https://make.fun/bounty/u-bryanphan-pump-fun-6h-paper-bot-sprint-free-ac241ad8?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-pump-fun-6h-paper-bot-sprint-free-ac241ad8)
+[![rank](https://make.fun/badge/u-bryanphan-pump-fun-6h-paper-bot-sprint-free-ac241ad8/faisalridhomp/pumpfun-6h-paper-bot-sprint-ac241ad8-r2/rank.svg)](https://make.fun/bounty/u-bryanphan-pump-fun-6h-paper-bot-sprint-free-ac241ad8/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-pump-fun-6h-paper-bot-sprint-free-ac241ad8)
+[![reward](https://make.fun/badge/u-bryanphan-pump-fun-6h-paper-bot-sprint-free-ac241ad8/faisalridhomp/pumpfun-6h-paper-bot-sprint-ac241ad8-r2/reward.svg)](https://make.fun/bounty/u-bryanphan-pump-fun-6h-paper-bot-sprint-free-ac241ad8?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-pump-fun-6h-paper-bot-sprint-free-ac241ad8)
+
+Entry for the [Pump.fun 6H Paper Bot Sprint bounty on make.fun](https://make.fun/bounty/u-bryanphan-pump-fun-6h-paper-bot-sprint-free-ac241ad8).
+
 Two-sleeve early-flow scalp for make.fun's "Pump.fun 6H Paper Bot Sprint:
 Free Entry, Top 3 Win" ($2, top 3 share $1.00/$0.60/$0.40, harness
 pumpfun-replay/v2). A paper trading bot for pump.fun bonding curves: it buys
